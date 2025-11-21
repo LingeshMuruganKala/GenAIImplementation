@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Profile Addition</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --accent:#0b5cff;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Helvetica,Arial; margin:0; background:linear-gradient(135deg,#eef2ff 0%, #f4f7fb 100%); color:#102a43}
+    .container{max-width:980px;margin:48px auto;padding:32px}
+    .header{display:flex;align-items:center;gap:16px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#6c5ce7);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(11,92,255,0.18)}
+    .title h1{margin:0;font-size:20px}
+    .subtitle{color:var(--muted);font-size:13px}
+
+    .card{background:var(--card);border-radius:14px;padding:24px;margin-top:20px;box-shadow:0 6px 30px rgba(16,42,67,0.06);overflow:hidden}
+
+    form .row{display:flex;gap:16px;margin-bottom:14px}
+    form .col{flex:1}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    input[type=text], select{width:100%;padding:12px;border-radius:8px;border:1px solid #e6edf3;background:linear-gradient(180deg,#fff,#fafcff);transition:box-shadow 180ms, transform 180ms}
+    input[type=text]:focus, select:focus{outline:none;box-shadow:0 6px 20px rgba(11,92,255,0.08);transform:translateY(-2px)}
+    .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+    button{background:var(--accent);color:white;padding:10px 16px;border-radius:10px;border:none;cursor:pointer;font-weight:600;box-shadow:0 8px 24px rgba(11,92,255,0.12);transition:transform 160ms}
+    button.secondary{background:transparent;color:var(--accent);border:1px solid rgba(11,92,255,0.12);box-shadow:none}
+    button:active{transform:translateY(1px)}
+
+    .hint{font-size:13px;color:var(--muted);margin-top:8px}
+    .success{background:#ecfdf5;border:1px solid #bbf7d0;padding:10px;border-radius:8px;color:#065f46;margin-top:10px}
+    .error{background:#fff1f2;border:1px solid #fecaca;padding:10px;border-radius:8px;color:#991b1b;margin-top:10px}
+
+    .chatbox{margin-top:20px;border-radius:12px;padding:16px;background:linear-gradient(180deg,rgba(11,92,255,0.04),transparent);border:1px solid rgba(11,92,255,0.06)}
+    .messages{max-height:240px;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:8px}
+    .msg{padding:10px;border-radius:10px;max-width:80%}
+    .msg.user{align-self:flex-end;background:linear-gradient(180deg,var(--accent),#6c5ce7);color:white}
+    .msg.ai{align-self:flex-start;background:rgba(255,255,255,0.9);border:1px solid rgba(16,42,67,0.04)}
+
+    .footer{margin-top:12px;color:var(--muted);font-size:13px;text-align:center}
+
+    @media (max-width:720px){.row{flex-direction:column}}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">AP</div>
+      <div class="title">
+        <h1>Agent Profile Addition</h1>
+        <div class="subtitle">Add and manage agent targets — Financial Year 25-26</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <form id="agentForm">
+        <div class="row">
+          <div class="col">
+            <label for="agentId">Agent ID</label>
+            <input type="text" id="agentId" name="agentId" required placeholder="e.g. AGT-1001">
+          </div>
+          <div class="col">
+            <label for="agentName">Agent Name</label>
+            <input type="text" id="agentName" name="agentName" required placeholder="Full name">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label for="region">Region</label>
+            <select id="region" name="region">
+              <option value="North">North</option>
+              <option value="South">South</option>
+              <option value="East">East</option>
+              <option value="West">West</option>
+            </select>
+          </div>
+          <div class="col">
+            <label for="targetCount">Target</label>
+            <input type="text" id="targetCount" name="targetCount" placeholder="100">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label for="financialYear">Financial Year</label>
+            <select id="financialYear" name="financialYear">
+              <option>25-26</option>
+            </select>
+          </div>
+          <div class="col">
+            <label for="quarter">Quarter</label>
+            <select id="quarter" name="quarter">
+              <option>Q1</option>
+              <option>Q2</option>
+              <option>Q3</option>
+              <option>Q4</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="secondary" id="resetBtn">Reset</button>
+          <button type="submit">Save Agent</button>
+        </div>
+
+        <div id="status"></div>
+      </form>
+
+      <div class="chatbox">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <strong>Assistant</strong>
+          <small style="color:var(--muted)">Gemini-2.0-flash-001</small>
+        </div>
+        <div class="messages" id="messages"></div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input id="chatInput" placeholder="Ask assistant about agents..." style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6edf3">
+          <button id="sendChat">Send</button>
+        </div>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:12px">
+          
+          <label style="font-size:13px;color:var(--muted)"><input type="radio" selected="selected" name="chatSource" value="llm"> GenAI Lab LLM</label>
+        </div>
+      </div>
+
+      <div id="agentGrid" style="margin-top:32px;"></div>
+
+      <div class="footer">CreatedDate will be stored automatically. SQLite DB used for persistence.</div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('agentForm');
+    const status = document.getElementById('status');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      status.innerHTML='';
+      const data = new FormData(form);
+      const res = await fetch('/add_agent',{method:'POST',body:data});
+      const j = await res.json();
+      if(j.success){
+        status.innerHTML='<div class="success">'+j.message+'</div>';
+        form.reset();
+        await loadAgents();
+        alert('Agent added successfully!');
+      } else {
+        status.innerHTML='<div class="error">'+j.message+'</div>';
+        alert('Error: '+j.message);
+      }
+    })
+
+    document.getElementById('resetBtn').addEventListener('click', ()=>{form.reset();status.innerHTML=''});
+
+    const messagesEl = document.getElementById('messages');
+    function appendMsg(text, cls){
+      const d = document.createElement('div');
+      d.className = 'msg '+cls;
+      d.textContent = text;
+      messagesEl.appendChild(d);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    document.getElementById('sendChat').addEventListener('click', async ()=>{
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim(); if(!text) return;
+      appendMsg(text,'user');
+      input.value='';
+      appendMsg('Thinking...','ai');
+      const chatSource = document.querySelector('input[name="chatSource"]:checked').value;
+      let resp, j;
+      if(chatSource === 'llm'){
+        resp = await fetch('/chat_llm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+        j = await resp.json();
+        if(j.success){
+          let html = `<div><strong>Answer:</strong> ${j.answer}</div>`;
+          html += `<details style='margin-top:6px'><summary style='color:var(--muted);font-size:12px'>Show SQL & Result</summary><div style='font-size:12px'><b>SQL:</b> <code>${j.generated_sql}</code><br><b>Result:</b> <pre>${JSON.stringify(j.result,null,2)}</pre></div></details>`;
+          messagesEl.lastChild.innerHTML = html;
+        }else{
+          messagesEl.lastChild.textContent = 'Error: '+j.message;
+        }
+      }else{
+        resp = await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+        j = await resp.json();
+        messagesEl.lastChild.textContent = j.success ? j.reply : ('Error: '+j.message);
+      }
+    });
+
+    function renderGrid(agents){
+      let html = `<table style="width:100%;border-collapse:collapse;background:var(--card);box-shadow:0 2px 12px rgba(16,42,67,0.04);border-radius:10px;overflow:hidden">
+        <thead style="background:var(--accent);color:white;font-size:14px">
+          <tr>
+            <th style='padding:10px'>Agent ID</th>
+            <th>Agent Name</th>
+            <th>Region</th>
+            <th>Target</th>
+            <th>Financial Year</th>
+            <th>Quarter</th>
+            <th>Agent Created Date</th>
+          </tr>
+        </thead>
+        <tbody>`;
+      for(const a of agents){
+        html += `<tr style='transition:background 0.2s'>
+          <td style='padding:10px'>${a.AgentId}</td>
+          <td>${a.AgentName}</td>
+          <td>${a.Region}</td>
+          <td>${a.TargetCount??''}</td>
+          <td>${a.Financialyear}</td>
+          <td>${a.Quarter}</td>
+          <td>${a.CreatedDate.replace('T',' ').slice(0,19)}</td>
+        </tr>`;
+      }
+      html += '</tbody></table>';
+      document.getElementById('agentGrid').innerHTML = html;
+    }
+
+    async function loadAgents(){
+      const res = await fetch('/agents');
+      const j = await res.json();
+      if(j.success) renderGrid(j.agents);
+    }
+
+    window.addEventListener('DOMContentLoaded', loadAgents);
+  </script>
+</body>
+</html>
